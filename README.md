@@ -90,5 +90,5 @@ ruby scripts/add_media_item.rb --section videos --title "Title" --url "https://.
 
 ## SEO files
 
-- `sitemap.xml` and `robots.txt` are Liquid templates at the repo root. The sitemap's `lastmod` dates come from `_data/page_updates.yml`, which `scripts/generate_navigation_data.rb` regenerates from git history.
+- `sitemap.xml` and `robots.txt` are Liquid templates at the repo root. The sitemap's `lastmod` dates come from `_data/page_updates.yml`, which `scripts/generate_navigation_data.rb` regenerates from git history on every deploy (run it locally to refresh dates when previewing).
 - Per-page `description:` front matter sets the meta description and social preview text; otherwise `_config.yml`'s `description` is used.

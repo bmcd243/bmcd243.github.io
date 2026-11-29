@@ -17,8 +17,16 @@ nav_items = [
   { 'label' => 'CV', 'url' => '/assets/cv.pdf', 'active_key' => 'cv_active', 'path' => 'assets/cv.pdf', 'target' => '_blank' }
 ]
 
-def last_commit_date(repo_root, relative_path)
-  stdout, status = Open3.capture2('git', '-C', repo_root, 'log', '-1', '--format=%cs', '--', relative_path)
+# Content a page renders from other files. A change to any of these counts
+# as an update to the page.
+PAGE_DEPENDENCIES = {
+  'index.html' => ['_includes/featured-projects.html'],
+  'research/index.html' => ['_includes/featured-projects.html'],
+  'media/index.html' => ['_data/media_shelf.yml']
+}.freeze
+
+def last_commit_date(repo_root, *relative_paths)
+  stdout, status = Open3.capture2('git', '-C', repo_root, 'log', '-1', '--format=%cs', '--', *relative_paths)
   return nil unless status.success?
 
   text = stdout.strip
@@ -27,18 +35,21 @@ def last_commit_date(repo_root, relative_path)
   Date.strptime(text, '%Y-%m-%d')
 end
 
+# Every page Jekyll publishes: tracked .html/.md files that start with front
+# matter, skipping underscore folders (except _posts) and _config.yml excludes.
+config = YAML.safe_load(File.read(File.join(repo_root, '_config.yml')), permitted_classes: [], aliases: false) || {}
+excluded = Array(config['exclude']).map { |entry| entry.to_s.chomp('/') }
+
 tracked_page_paths = `git -C "#{repo_root}" ls-files '*.html' '*.md'`.split("\n").select do |path|
-  path == 'index.html' ||
-    path.start_with?('blog/') ||
-    path.start_with?('cv/') ||
-    path.start_with?('research/') ||
-    path.start_with?('media/') ||
-    path.start_with?('_posts/')
+  next false if path.start_with?('_') && !path.start_with?('_posts/')
+  next false if excluded.any? { |entry| path == entry || path.start_with?("#{entry}/") }
+
+  File.foreach(File.join(repo_root, path)).first.to_s.strip == '---'
 end
 
 navigation = nav_items
 page_updates = tracked_page_paths.each_with_object({}) do |path, updates|
-  date = last_commit_date(repo_root, path)
+  date = last_commit_date(repo_root, path, *PAGE_DEPENDENCIES.fetch(path, []))
   updates[path] = date.strftime('%Y-%m-%d') if date
 end
 
