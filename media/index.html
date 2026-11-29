@@ -2,6 +2,7 @@
 layout: default
 title: Media Shelf | Ben McDowell
 media_active: true
+description: "Talks, papers, podcasts, and articles on AI, robotics, and machine learning that Ben McDowell finds interesting."
 permalink: /media/
 ---
 
@@ -9,12 +10,8 @@ permalink: /media/
     <section class="media-page">
         <div class="container">
             <div class="media-hero">
-                <p class="media-kicker">Curated notes, not exhaustive archives</p>
                 <h1>Media Shelf</h1>
-                <p class="media-intro">
-                    A running list of talks, papers, articles, newsletters, and shows I’m keeping track of.
-                    I use this as a lightweight shelf of things worth revisiting, not a formal reading list.
-                </p>
+                <p class="media-intro">Stuff I find interesting.</p>
             </div>
 
             <div class="media-grid">
@@ -25,7 +22,7 @@ permalink: /media/
                         {% for item in section.items %}
                         <li>
                             {% if item.url %}
-                            <a href="{{ item.url }}" target="_blank" rel="noopener noreferrer">{{ item.title }}</a>
+                            <a href="{{ item.url | escape }}" target="_blank" rel="noopener noreferrer">{{ item.title }}</a>
                             {% else %}
                             {{ item.title }}
                             {% endif %}
@@ -54,15 +51,6 @@ permalink: /media/
         background:
             radial-gradient(120% 160% at 0% 0%, rgba(25, 118, 210, 0.08), transparent 52%),
             linear-gradient(180deg, var(--background-primary), var(--background-secondary));
-    }
-
-    .media-kicker {
-        margin-bottom: var(--space-3);
-        color: var(--text-secondary);
-        font-family: var(--font-mono);
-        font-size: 0.8rem;
-        text-transform: uppercase;
-        letter-spacing: 0.12em;
     }
 
     .media-hero h1 {

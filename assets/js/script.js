@@ -1,26 +1,25 @@
-// Theme toggle functionality
+// Email links: the address is never written in the HTML source. Each
+// .js-email link carries the address reversed in two parts, and the
+// mailto: href is assembled here at runtime.
+document.querySelectorAll('a.js-email').forEach((link) => {
+    const reverse = (s) => s.split('').reverse().join('');
+    const address = reverse(link.dataset.u || '') + '@' + reverse(link.dataset.d || '');
+    link.href = 'mailto:' + address;
+});
+
+// Theme toggle. The saved theme is applied before first paint by the
+// inline script in _includes/head.html; this only handles the button.
 document.addEventListener('DOMContentLoaded', () => {
     const themeToggle = document.getElementById('theme-toggle');
-    const prefersDarkScheme = window.matchMedia('(prefers-color-scheme: dark)');
-    
-    // Check for saved theme preference or use the system preference
-    const currentTheme = localStorage.getItem('theme') || 
-                         (prefersDarkScheme.matches ? 'dark' : 'light');
-    
-    // Apply the current theme
-    if (currentTheme === 'dark') {
-        document.body.classList.add('dark-mode');
+    if (themeToggle) {
+        themeToggle.addEventListener('click', () => {
+            const root = document.documentElement;
+            const theme = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            root.setAttribute('data-theme', theme);
+            try { localStorage.setItem('theme', theme); } catch (e) {}
+        });
     }
-    
-    // Toggle theme when button is clicked
-    themeToggle.addEventListener('click', () => {
-        document.body.classList.toggle('dark-mode');
-        
-        // Update the theme preference in localStorage
-        const theme = document.body.classList.contains('dark-mode') ? 'dark' : 'light';
-        localStorage.setItem('theme', theme);
-    });
-    
+
     // Custom cursor effect
     const cursor = document.querySelector('.cursor-dot');
     

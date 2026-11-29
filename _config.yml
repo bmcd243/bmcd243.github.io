@@ -2,7 +2,7 @@
 title: Ben McDowell
 email: benmcdowelluk@gmail.com
 description: >-
-  Personal website of Ben McDowell, Computer Science and AI Student at the University of Bath.
+  Ben McDowell, MSc AI student at the University of Edinburgh, doing machine learning research on reinforcement and multi-agent learning.
 baseurl: "" # For user or organization sites, leave this empty
 url: "https://bmcd243.github.io" # Replace with your GitHub Pages URL
 author: Ben McDowell
@@ -48,11 +48,13 @@ exclude:
   - node_modules
   - vendor
   - .git
+  - scan.py
+  - scripts/
 
 # Social links
 social:
   github: https://github.com/bmcd243
-  linkedin: https://www.linkedin.com/in/ben-mcd
+  linkedin: https://www.linkedin.com/in/ben-mcd/
 
 # Navigation
 navigation:
@@ -61,6 +63,6 @@ navigation:
   - name: blog
     url: /blog/
   - name: cv
-    url: /cv/
+    url: /assets/cv.pdf
   - name: research
     url: /research/ 

@@ -1,6 +1,7 @@
 ---
 layout: default
-title: Ben McDowell | Computer Science and AI Student
+title: Ben McDowell | AI, Machine Learning & Research
+description: Ben McDowell, MSc AI student at the University of Edinburgh in the MARBLE group, doing machine learning research on reinforcement and multi-agent learning.
 home_active: true
 ---
 
@@ -8,7 +9,7 @@ home_active: true
     <section id="home" class="intro">
         <div class="container">
             <div class="intro-header">
-                <h1>Hi, I'm Ben <span class="wave">👋</span></h1>
+                <h1>Hi, I'm Ben McDowell <span class="wave" aria-hidden="true">👋</span></h1>
 
                 <div class="social-links">
                     <a href="https://github.com/bmcd243" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
@@ -29,7 +30,7 @@ home_active: true
                             <circle cx="4" cy="4" r="2"></circle>
                         </svg>
                     </a>
-                    <a href="mailto:benmcdowelluk@gmail.com" aria-label="Email">
+                    <a class="js-email" data-u="kuewodcmneb" data-d="moc.liamg" aria-label="Email">
                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
                             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z">
@@ -41,24 +42,40 @@ home_active: true
             </div>
 
             <div class="profile-image">
-                <img src="assets/images/profile_pic.jpeg" alt="Ben McDowell" />
+                <picture>
+                    <source type="image/webp"
+                        srcset="{{ '/assets/images/profile-150.webp' | relative_url }} 150w, {{ '/assets/images/profile-300.webp' | relative_url }} 300w"
+                        sizes="150px">
+                    <img src="{{ '/assets/images/profile-300.jpg' | relative_url }}" alt="Portrait of Ben McDowell"
+                        width="150" height="150" fetchpriority="high" decoding="async">
+                </picture>
             </div>
 
-            <div class="bio">
+            <div class="bio" id="about">
                 <p>
-                    🎓 I am currently studying MSc in Artificial Intelligence at the University of Edinburgh, where I am a member of the MARBLE (Multi-Agent, Reinforcement, Behavior and Learning) Research Group, the EdinburghAI Society, and HumanEd (Robotics Society). My research interests include robotics, reinforcement learning, representation learning, and continual learning.
+                    🎓 I am currently studying for an MSc in Artificial Intelligence at the University of Edinburgh.
+                    There, I am a member of the MARBLE (Multi-Agent, Reinforcement, Behavior and Learning) Research Group, where I work on reinforcement learning and multi-agent machine learning research.
+                    I am also part of the EdinburghAI Society and HumanEd, the robotics society.
+                </p>
+
+                <p>
+                    🔬 My research interests include robotics, reinforcement learning, representation learning, and continual learning.
+                    You can see how they come together in my <a href="#projects">featured research projects</a> below.
                 </p>
 
                 <p>
                     📚 Previously, I completed my BSc in Computer Science and Artificial Intelligence at the University of Bath, graduating with First Class Honours.
+                    My final-year dissertation used vision-language models to guide <a href="{{ '/research/sgsd/' | relative_url }}">unsupervised skill discovery</a> in reinforcement learning agents.
                 </p>
 
                 <p>
                     💼 I have also completed software and data engineering internships at Amazon, Jefferies, and Runna (Strava).
+                    My <a href="{{ '/assets/cv.pdf' | relative_url }}" target="_blank" rel="noopener">full CV</a> has more detail on each role.
                 </p>
 
                 <p>
-                    🤝 I am always keen to talk and discuss new opportunities, so feel free to <a href="mailto:benmcdowelluk@gmail.com">get in touch</a>.
+                    🤝 I am always keen to talk about AI research and new opportunities, so feel free to <a class="js-email" data-u="kuewodcmneb" data-d="moc.liamg">get in touch by email</a>.
+                    I also keep a running list of the <a href="{{ '/media/' | relative_url }}">talks, papers, and podcasts I am following</a>.
                 </p>
             </div>
         </div>
@@ -66,7 +83,11 @@ home_active: true
 
     <section id="projects" class="projects">
         <div class="container">
-            <h2>Featured Projects</h2>
+            <h2>Featured AI and Machine Learning Research</h2>
+            <p class="project-intro">
+                A selection of my machine learning research, from my undergraduate dissertation to a second-year research proposal.
+                For everything in one place, <a href="{{ '/research/' | relative_url }}">browse all my research projects</a>.
+            </p>
             {% include featured-projects.html %}
         </div>
     </section>
@@ -74,43 +95,3 @@ home_active: true
     {% include last_updated.html %}
 
 </main>
-
-<script>
-    // Simple script to determine if we're viewing locally
-    document.addEventListener('DOMContentLoaded', function() {
-        if (window.location.protocol === 'file:') {
-            // Find all blog post links (except Cambridge) and disable them
-            const blogLinks = document.querySelectorAll('.blog-post h3 a:not([href="blog-post.html?post=cambridge"])');
-            blogLinks.forEach(link => {
-                link.href = "#";
-                link.title = "When viewing locally, only the Cambridge post is available";
-                link.style.opacity = "0.7";
-            });
-        }
-    });
-</script>
-
-<style>
-    /* Blog section styles */
-    .blog-post-content {
-        display: flex;
-        justify-content: space-between;
-        align-items: baseline;
-        flex-wrap: wrap;
-        gap: var(--space-4);
-        margin-bottom: var(--space-2);
-    }
-    
-    .blog-post-content h3 {
-        font-size: 1.4rem;
-        margin-bottom: 0;
-        margin-right: var(--space-4);
-    }
-    
-    .blog-post-date {
-        font-family: var(--font-mono);
-        font-size: 0.9rem;
-        color: var(--text-secondary);
-        white-space: nowrap;
-    }
-</style>

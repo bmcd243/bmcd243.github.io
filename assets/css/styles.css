@@ -1,3 +1,14 @@
+/* Metric-matched fallback for Inter, so text doesn't reflow (layout shift)
+   when the web font swaps in. Values match Inter's metrics against Arial. */
+@font-face {
+    font-family: 'Inter Fallback';
+    src: local('Arial');
+    ascent-override: 90.44%;
+    descent-override: 22.52%;
+    line-gap-override: 0%;
+    size-adjust: 107.12%;
+}
+
 /* Base styles and variables */
 :root {
     /* Colors */
@@ -13,15 +24,17 @@
     --color-gray-100: #fafafa;
     --color-white: #ffffff;
     
-    /* Light theme */
-    --background-primary: var(--color-white);
-    --background-secondary: var(--color-gray-100);
-    --text-primary: var(--color-black);
-    --text-secondary: var(--color-gray-700);
-    --border-color: var(--color-gray-300);
+    /* Light theme (default) */
+    --background-primary: #ffffff;
+    --background-secondary: #f5f5f5;
+    --text-primary: #1a1a1a;
+    --text-secondary: #666666;
+    --border-color: #e0e0e0;
+    --primary: #1976d2;
+    --primary-dark: #1565c0;
     
     /* Typography */
-    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    --font-sans: 'Inter', 'Inter Fallback', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
     --font-mono: 'JetBrains Mono', monospace;
     
     /* Spacing */
@@ -51,13 +64,15 @@
     --table-row-alt-dark: rgba(255, 255, 255, 0.03);
 }
 
-/* Dark mode theming */
-.dark-mode {
+/* Dark theme: set on <html data-theme="dark"> by the inline script in head.html */
+:root[data-theme='dark'] {
     --background-primary: var(--color-black);
     --background-secondary: var(--color-gray-900);
     --text-primary: var(--color-white);
     --text-secondary: var(--color-gray-400);
     --border-color: var(--color-gray-800);
+    --primary: #64b5f6;
+    --primary-dark: #42a5f5;
 }
 
 /* Global styles */
@@ -210,12 +225,17 @@ nav {
 #theme-toggle {
     background: none;
     border: none;
+    padding: 0;
     cursor: pointer;
     color: var(--text-primary);
     display: flex;
     align-items: center;
     justify-content: center;
     transition: color var(--transition);
+}
+
+#theme-toggle:hover {
+    color: var(--primary);
 }
 
 .sun-icon {
@@ -226,11 +246,11 @@ nav {
     display: block;
 }
 
-.dark-mode .sun-icon {
+[data-theme='dark'] .sun-icon {
     display: block;
 }
 
-.dark-mode .moon-icon {
+[data-theme='dark'] .moon-icon {
     display: none;
 }
 
@@ -368,6 +388,36 @@ footer p {
     margin: 0;
 }
 
+.footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+}
+
+.footer-links {
+    display: flex;
+    gap: var(--space-4);
+    list-style: none;
+    font-size: 0.9rem;
+}
+
+.footer-links a {
+    color: var(--text-secondary);
+}
+
+.project-intro {
+    color: var(--text-secondary);
+}
+
+.bio a,
+.project-intro a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+}
+
 /* Media Queries */
 @media (max-width: 768px) {
     .intro-header {
@@ -405,8 +455,9 @@ footer p {
     height: 150px;
     border-radius: 50%;
     object-fit: cover;
-    object-position: center 25%;
+    object-position: center;
     border: 2px solid var(--border-color);
+    display: block;
 }
 
 /* Blog section */
@@ -634,19 +685,19 @@ footer p {
 }
 
 /* Dark mode adjustments */
-.dark-mode .blog-post-content code {
+[data-theme='dark'] .blog-post-content code {
     background-color: var(--code-bg-dark);
 }
 
-.dark-mode .blog-post-content pre {
+[data-theme='dark'] .blog-post-content pre {
     background-color: var(--code-bg-dark);
 }
 
-.dark-mode .blog-post-content table th {
+[data-theme='dark'] .blog-post-content table th {
     background-color: var(--table-header-bg-dark);
 }
 
-.dark-mode .blog-post-content table tr:nth-child(even) {
+[data-theme='dark'] .blog-post-content table tr:nth-child(even) {
     background-color: var(--table-row-alt-dark);
 }
 

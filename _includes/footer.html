@@ -1,7 +1,12 @@
 <footer>
-    <div class="container">
+    <div class="container footer-inner">
         <p>© {% assign current_year = site.time | date: "%Y" %}{{ current_year }} Ben McDowell</p>
+        <ul class="footer-links">
+            <li><a href="{{ site.social.github }}" target="_blank" rel="noopener noreferrer me">GitHub</a></li>
+            <li><a href="{{ site.social.linkedin }}" target="_blank" rel="noopener noreferrer me">LinkedIn</a></li>
+            <li><a href="{{ '/assets/cv.pdf' | relative_url }}" target="_blank" rel="noopener">CV (PDF)</a></li>
+        </ul>
     </div>
 </footer>
 
-<script src="{{ '/assets/js/script.js' | relative_url }}"></script> 
+<script src="{{ '/assets/js/script.js' | relative_url }}" defer></script>

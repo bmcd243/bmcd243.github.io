@@ -2,6 +2,7 @@
 layout: default
 title: Semantically Grounded Skill Discovery via Vision-Language Models | Project
 research_active: true
+description: "Ben McDowell's Bachelor's dissertation: using frozen CLIP vision-language features to improve unsupervised skill discovery (DIAYN, APS) in reinforcement learning."
 permalink: /research/sgsd/
 ---
 <style>
