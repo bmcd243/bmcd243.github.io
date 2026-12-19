@@ -1,0 +1,36 @@
+{%- comment -%}
+  Blog posts and projects (_data/projects.yml) merged into one list, newest first.
+  Liquid can't sort mixed objects, so build "YYYY-MM-DD|kind|index" keys, sort those,
+  then look each item up again. Optional param: limit.
+{%- endcomment -%}
+{%- assign keys = "" | split: "" -%}
+{%- for post in site.posts -%}
+  {%- capture key -%}{{ post.date | date: "%Y-%m-%d" }}|post|{{ forloop.index0 }}{%- endcapture -%}
+  {%- assign keys = keys | push: key -%}
+{%- endfor -%}
+{%- for project in site.data.projects -%}
+  {%- capture key -%}{{ project.date | date: "%Y-%m-%d" }}|project|{{ forloop.index0 }}{%- endcapture -%}
+  {%- assign keys = keys | push: key -%}
+{%- endfor -%}
+{%- assign keys = keys | sort | reverse -%}
+{%- assign max_items = include.limit | default: keys.size -%}
+<div class="project-list">
+    {%- for key in keys limit: max_items %}
+    {%- assign parts = key | split: "|" -%}
+    {%- assign idx = parts[2] | plus: 0 -%}
+    {%- if parts[1] == "post" -%}
+    {%- assign post = site.posts[idx] %}
+    <div class="project">
+        <p class="item-meta"><span class="item-kind">Blog post</span> · <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%-d %B %Y" }}</time></p>
+        <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+        {%- if post.description %}
+        <p>{{ post.description }}</p>
+        {%- endif %}
+        <a href="{{ post.url | relative_url }}" class="project-link">Read the post →</a>
+    </div>
+    {%- else -%}
+    {%- assign project = site.data.projects[idx] %}
+    {% include project-card.html project=project show_meta=true %}
+    {%- endif -%}
+    {%- endfor %}
+</div>

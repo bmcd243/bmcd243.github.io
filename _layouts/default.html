@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     {% include head.html %}
-    <title>{{ page.title }}</title>
+    <title>{{ page.title }}{% if page.collection == 'posts' %} | {{ site.title }}{% endif %}</title>
     {% if page.extra_css %}
     <link rel="stylesheet" href="{{ page.extra_css }}">
     {% endif %}

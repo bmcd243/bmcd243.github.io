@@ -2,7 +2,7 @@
 title: Ben McDowell
 email: benmcdowelluk@gmail.com
 description: >-
-  Ben McDowell, MSc AI student at the University of Edinburgh, doing machine learning research on reinforcement and multi-agent learning.
+  Ben McDowell, MSc AI student at the University of Edinburgh in the MARBLE group, researching reinforcement learning, multi-agent learning, LLM post-training, alignment and robot learning.
 baseurl: "" # For user or organization sites, leave this empty
 url: "https://bmcd243.github.io" # Replace with your GitHub Pages URL
 author: Ben McDowell
@@ -26,6 +26,15 @@ defaults:
 # Build settings
 permalink: pretty
 markdown: kramdown
+kramdown:
+  toc_levels: 2..3            # headings included by {:toc}
+  footnote_backlink: "↩︎"
+highlighter: rouge
+
+# RSS feed at /feed.xml (jekyll-feed)
+feed:
+  path: feed.xml
+  excerpt_only: false
 sass:
   style: compressed
 

@@ -2,25 +2,67 @@
 
 This is the repository for my personal website, built with Jekyll and hosted on GitHub Pages.
 
-## Adding New Blog Posts
+## Blog
 
-To add a new blog post:
+Posts live in `_posts/` (published) and `_drafts/` (unpublished). The Blog link in the navigation, and the blog entries in the home page's "Research and Writing" list, only appear once `_posts/` has at least one post.
 
-1. Create a new Markdown file in the `_posts` directory with the filename format: `YYYY-MM-DD-title-with-hyphens.md`
-2. Add the front matter at the top of the file:
+### Writing a draft
 
-```markdown
+Create `_drafts/my-post-title.md`. Drafts have no date in the filename. Front matter:
+
+```yaml
 ---
-layout: post
-title: "Your Blog Post Title"
-date: YYYY-MM-DD
+title: "Post title"
+description: "One-line summary, used on the blog list, in search results, the RSS feed and link previews."
+tags: [post-training, grpo]
+series: "Imperfect traces"   # optional: groups posts; each post shows the others in the series
+series_part: 1               # optional: order within the series
+math: true                   # optional: loads KaTeX for $$...$$ maths
+og_image: /assets/images/blog/my-card.png   # optional preview image (1200x630); falls back to the site image
+og_image_alt: "What the image shows"
+last_updated: 2026-12-18     # optional; defaults to the newest changelog date
+changelog:                   # optional, newest first; shown under the title
+  - date: 2026-12-18
+    note: "First version."
 ---
-
-Your content goes here in Markdown format.
 ```
 
-3. Write your blog post content using Markdown syntax
-4. Save the file and commit it to your repository
+Writing features:
+
+- **Maths:** with `math: true`, write `$$x^2$$` inside a sentence for inline maths, or put `$$ ... $$` on its own lines for display maths.
+- **Code:** fenced blocks with a language, e.g. ```` ```python ````, are highlighted by Rouge.
+- **Footnotes:** `text[^1]`, then `[^1]: The note.` anywhere in the post.
+- **Figures with captions:** put images in `assets/images/blog/`, then
+  `{% raw %}{% include figure.html src="/assets/images/blog/plot.png" alt="Accuracy vs noise rate" caption="Caption, *Markdown* allowed." %}{% endraw %}`
+- **Table of contents:** a list item `* TOC` followed by `{:toc}` on the next line. Mark headings to leave out with `{: .no_toc }`.
+- **Task lists:** `- [ ] item` and `- [x] done`.
+
+### Previewing locally
+
+```bash
+bundle exec jekyll serve --drafts --livereload
+```
+
+Then visit http://localhost:4000/blog/. `--drafts` includes `_drafts/`, dated by the file's modification time. Without it you see exactly what will be published.
+
+### Publishing a draft
+
+1. Check for anything unfinished: `grep -n "TODO" _drafts/my-post-title.md`
+2. Move it into `_posts/` with the publish date in the filename. The date sets the post's date and order, and the rest becomes the URL (`/blog/my-post-title/`):
+   ```bash
+   git mv _drafts/my-post-title.md _posts/2026-12-20-my-post-title.md
+   ```
+   (Use plain `mv` if the draft was never committed.)
+3. Set the first `changelog` date to the publish date, if the post has a changelog.
+4. Preview without `--drafts`, then commit and push to `main`. The GitHub Actions workflow builds and deploys the site.
+
+To update a published post later, edit it in `_posts/` (keep the filename, so the URL doesn't change) and add a new entry at the top of its `changelog`.
+
+The RSS feed is generated at `/feed.xml` by `jekyll-feed`.
+
+## Projects
+
+Research projects are listed in `_data/projects.yml`. The Projects page shows them all. The home page merges them with blog posts, newest first, using each project's `date`.
 
 ## Running the Site Locally
 
@@ -72,7 +114,9 @@ bundle exec jekyll serve --livereload
 
 ## File Structure
 
-- `_posts/`: Contains all the blog post Markdown files
+- `_posts/`: Published blog posts
+- `_drafts/`: Unpublished drafts (shown with `--drafts`)
+- `_data/projects.yml`: Research projects (Projects page and home page)
 - `_layouts/`: Contains layout templates
 - `_includes/`: Contains reusable components
 - `assets/`: Contains static files like images, CSS, etc.
@@ -82,11 +126,13 @@ bundle exec jekyll serve --livereload
 
 ## Media Shelf
 
-The media shelf page (`/media/`) is generated from `_data/media_shelf.yml`. Add an item with:
+The media shelf page (`/media/`) is generated from `_data/media_shelf.yml`, grouped by topic (`post-training`, `world-models`, `robotics`, `big-picture`, `following`). Add an item with:
 
 ```bash
-ruby scripts/add_media_item.rb --section videos --title "Title" --url "https://..."
+ruby scripts/add_media_item.rb --section post-training --type Article --title "Title" --url "https://..."
 ```
+
+Note: the script rewrites the YAML file, which drops its comments.
 
 ## SEO files
 

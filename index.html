@@ -83,12 +83,12 @@ home_active: true
 
     <section id="projects" class="projects">
         <div class="container">
-            <h2>Featured AI and Machine Learning Research</h2>
+            <h2>Research and Writing</h2>
             <p class="project-intro">
-                A selection of my machine learning research, from my undergraduate dissertation to a second-year research proposal.
-                For everything in one place, <a href="{{ '/research/' | relative_url }}">browse all my research projects</a>.
+                My research projects and blog posts, newest first.
+                See <a href="{{ '/research/' | relative_url }}">all research projects</a>{% if site.posts.size > 0 %} or <a href="{{ '/blog/' | relative_url }}">all blog posts</a>{% endif %}.
             </p>
-            {% include featured-projects.html %}
+            {% include latest-work.html %}
         </div>
     </section>
 

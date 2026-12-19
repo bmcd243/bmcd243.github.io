@@ -20,8 +20,9 @@ nav_items = [
 # Content a page renders from other files. A change to any of these counts
 # as an update to the page.
 PAGE_DEPENDENCIES = {
-  'index.html' => ['_includes/featured-projects.html'],
-  'research/index.html' => ['_includes/featured-projects.html'],
+  'index.html' => ['_data/projects.yml', '_includes/latest-work.html', '_includes/project-card.html', '_posts'],
+  'research/index.html' => ['_data/projects.yml', '_includes/featured-projects.html', '_includes/project-card.html'],
+  'blog/index.html' => ['_posts'],
   'media/index.html' => ['_data/media_shelf.yml']
 }.freeze
 

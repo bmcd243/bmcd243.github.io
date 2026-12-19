@@ -1,0 +1,14 @@
+{%- comment -%} One project from _data/projects.yml. Params: project, show_meta (bool). {%- endcomment -%}
+{%- assign p = include.project -%}
+{%- if p.url contains '://' -%}{%- assign p_href = p.url -%}{%- else -%}{%- assign p_href = p.url | relative_url -%}{%- endif -%}
+<div class="project">
+    {%- if include.show_meta %}
+    <p class="item-meta"><span class="item-kind">Project</span> · {{ p.kind }} · {{ p.date | date: "%Y" }}</p>
+    {%- endif %}
+    <h3>{{ p.title }}</h3>
+    <p>{{ p.summary }}</p>
+    {%- if p.result %}
+    <p><strong>Result:</strong> {{ p.result }}</p>
+    {%- endif %}
+    <a href="{{ p_href }}" class="project-link"{% if p.external %} target="_blank" rel="noopener"{% endif %}>{{ p.link_text | default: "View project →" }}</a>
+</div>

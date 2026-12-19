@@ -1,0 +1,40 @@
+# Research projects. Rendered on the Projects page (_includes/featured-projects.html)
+# and merged with blog posts, newest first, on the home page (_includes/latest-work.html).
+#
+# date:      used only for sorting; the home page shows the year. Quote it.
+# url:       site path (/research/...) or full URL.
+# external:  true opens the link in a new tab.
+
+- title: "Semantically Grounded Unsupervised Skill Discovery via Vision-Language Models"
+  kind: "Bachelor's dissertation"
+  date: "2026-05-01" # TODO: confirm month (project page says 2026; PDF built July 2026)
+  summary: "My Bachelor's dissertation at the University of Bath explores how vision-language model priors can guide unsupervised skill discovery. The aim is interpretable, reusable behaviours that transfer better to downstream tasks."
+  result: "replacing the CNN encoder in DIAYN and APS with a frozen CLIP encoder improved both skill diversity and downstream task performance across walker, quadruped, and cheetah environments."
+  url: /research/sgsd/
+  link_text: "Read the skill discovery project →"
+
+- title: "Breaking the Curse: Is Few-Shot Semi-Supervised Learning the Answer to Multilingual Neural Machine Translation?"
+  kind: "Research proposal"
+  date: "2025-06-01" # TODO: confirm (described as second-year work; PDF built June 2025)
+  summary: "This research proposal comes from the second year of my undergraduate degree. It explores a new approach to multilingual neural machine translation that fuses two existing frameworks."
+  result: "the proposal sets out a few-shot, semi-supervised model designed to translate into languages unseen during training and to avoid the \"curse of multilinguality\" that leaves low-resource languages behind."
+  url: /assets/mnmt.pdf
+  link_text: "Read the translation proposal (PDF) →"
+  external: true
+
+# Hidden projects carried over from the old HTML include (add a date and uncomment to show):
+# - title: "gRNAdeX: eXpressive, Biologically-eXtensible gRNAde"
+#   summary: "Improved the gRNAde model for RNA inverse folding by refining geometric expressivity, pooling mechanism, sampling robustness, and incorporating biologically inspired priors."
+#   url: /assets/grnadex.pdf
+#   link_text: "View project →"
+#   external: true
+# - title: "Few-Shot Relation Classification with DistilBERT & CAVIA"
+#   summary: "Few-shot learning for relation classification on the FewRel dataset by combining a frozen DistilBERT encoder with the CAVIA meta-learning framework."
+#   url: https://github.com/antoniofrancaib/antoniofrancaib-fewshot-rel
+#   link_text: "View project →"
+#   external: true
+# - title: "Reinforcement Learning in Grid-World Environments"
+#   summary: "A suite of RL algorithms, from dynamic programming (policy and value iteration) to model-free methods (SARSA, Q-learning, Expected SARSA), across grid-world scenarios."
+#   url: https://github.com/antoniofrancaib/gridworld-rl
+#   link_text: "View project →"
+#   external: true
