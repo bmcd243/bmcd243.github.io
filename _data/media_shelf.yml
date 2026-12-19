@@ -1,81 +1,98 @@
+# Media Shelf (/media/), grouped by topic.
+# Each item: title, url (optional), type (Video, Podcast, Article, Paper, Course, Newsletter).
+# Add one with: ruby scripts/add_media_item.rb --section <id> --type <type> --title "..." --url "..."
 sections:
-  - id: videos
-    title: Videos
-    link_list: true
+  - id: post-training
+    title: LLM Post-Training and RL
     wide: false
+    items:
+      - title: "How Can LLM RL Work Despite Information-Theoretic Inefficiency"
+        url: https://www.beren.io/2026-07-26-How-Can-LLM-RL-Work-Despite-Information-Theoretic-Inefficiency/
+        type: Article
+      - title: "Nathan Lambert: Today's Most Impactful Post-Training Research Directions"
+        url: https://www.youtube.com/watch?v=Ud4sQz-5TOk
+        type: Video
+
+  - id: world-models
+    title: World Models
+    wide: false
+    items:
+      - title: "World Models, JEPA And The Path To Sample-Efficient RL"
+        url: https://www.youtube.com/watch?v=qz4GQ0zUFRw
+        type: Video
+      - title: "Beyond Chatbots: A Guide to World Models, VLA Models, and LBMs for Physical AI"
+        url: https://medium.com/@aruna.kolluru/beyond-chatbots-a-guide-to-world-models-vlas-action-models-and-lbms-for-physical-ai-0deffc4807ed
+        type: Article
+      - title: "Pretrained to Imagine, Fine-Tuned to Act"
+        url: https://developer.nvidia.com/blog/pretrained-to-imagine-fine-tuned-to-act-the-rise-of-world-action-models/
+        type: Article
+      - title: "World Model for Robot Learning: A Comprehensive Survey"
+        url: https://arxiv.org/abs/2605.00080v1
+        type: Paper
+      - title: Robots Need More than VLA and World Models
+        url: https://arxiv.org/abs/2606.06556
+        type: Paper
+
+  - id: robotics
+    title: Robotics and Robot Learning
+    wide: true
     items:
       - title: "Sergey Levine (UC Berkeley): Robot Foundation Models"
         url: https://www.youtube.com/watch?v=KEbE33iGaIk
-      - title: "Jitendra Malik: Vision and Robotics for Embodied AI"
-        url: https://www.youtube.com/watch?v=HvDU7Vk4pbc
-      - title: "Robotics Professor Answers Robot Questions | Tech Support | WIRED"
-        url: https://www.youtube.com/watch?v=jZwuCtc2SoU
-      - title: "Robotics' End Game: Nvidia's Jim Fan"
-        url: https://www.youtube.com/watch?v=3Y8aq_ofEVs
-      - title: "MIT’s Russ Tedrake Says Robotics Is Finally on a Rocket Ship"
-        url: https://www.youtube.com/watch?v=c8mQKkuEmiI
-      - title: "World Models, JEPA And The Path To Sample-Efficient RL"
-        url: https://www.youtube.com/watch?v=qz4GQ0zUFRw
+        type: Video
       - title: "Chelsea Finn: This is the State of the Art in Robotics"
         url: https://www.youtube.com/watch?v=cRZNwgvcWUg
-      - title: "Nathan Lambert: Today's Most Impactful Post-Training Research Directions"
-        url: https://www.youtube.com/watch?v=Ud4sQz-5TOk
+        type: Video
+      - title: "Jitendra Malik: Vision and Robotics for Embodied AI"
+        url: https://www.youtube.com/watch?v=HvDU7Vk4pbc
+        type: Video
+      - title: "MIT’s Russ Tedrake Says Robotics Is Finally on a Rocket Ship"
+        url: https://www.youtube.com/watch?v=c8mQKkuEmiI
+        type: Video
+      - title: "Robotics' End Game: Nvidia's Jim Fan"
+        url: https://www.youtube.com/watch?v=3Y8aq_ofEVs
+        type: Video
+      - title: "Robotics Professor Answers Robot Questions | Tech Support | WIRED"
+        url: https://www.youtube.com/watch?v=jZwuCtc2SoU
+        type: Video
+      - title: "Boris Sofman: Waymo, Cozmo, Self-Driving Cars, and the Future of Robotics | Lex Fridman Podcast #241"
+        url: https://www.youtube.com/watch?v=U_AREIyd0Fc
+        type: Podcast
+      - title: Scaling Alone Is Not Enough
+        url: https://mitosrobotics.com/post.html?src=blog/scaling-alone-not-enough.md
+        type: Article
+      - title: ETHZ Robot Learning Course 2026
+        url: https://www.youtube.com/watch?v=X0k14u6pSxw&list=PLPU18BnWYUZJx3_d901-GD6BGpeWwE2vx
+        type: Course
+      - title: "Robot Learning, Cornell CS 4756/5756, Spring 2026"
+        url: https://www.cs.cornell.edu/courses/cs4756/2026sp/
+        type: Course
 
+  - id: big-picture
+    title: AI and the Bigger Picture
+    wide: false
+    items:
+      - title: "Why Work on Self-Improving AI Given the Risks?"
+        url: https://jeffclune.com/why-work-on-self-improving-ai-given-the-risks.html
+        type: Article
+      - title: "002. Interview with Stefano Albrecht of Nanyang Technological University: The more powerful AI becomes, the less humans should outsource their thinking."
+        url: https://www.xiaoyuzhoufm.com/episode/6a57215aca0de6c44ae76031?s=eyJ1IjogIjY4ODIwNmYxZDFkMzUwNzI2OTYyZjc0OSJ9&utm_source=substack&utm_medium=email
+        type: Podcast
+      - title: "How I Use LLMs in 2026"
+        url: https://www.seangoedecke.com/how-i-use-llms-in-2026/
+        type: Article
 
-  - id: podcasts
-    title: Podcasts
-    link_list: false
+  - id: following
+    title: Shows and Newsletters I Follow
     wide: false
     items:
       - title: Machine Learning Street Talk
         url: "https://www.youtube.com/c/machinelearningstreettalk"
-      - title: "002. Interview with Stefano Albrecht of Nanyang Technological University: The more powerful AI becomes, the less humans should outsource their thinking."
-        url: https://www.xiaoyuzhoufm.com/episode/6a57215aca0de6c44ae76031?s=eyJ1IjogIjY4ODIwNmYxZDFkMzUwNzI2OTYyZjc0OSJ9&utm_source=substack&utm_medium=email
-      - title: "Boris Sofman: Waymo, Cozmo, Self-Driving Cars, and the Future of Robotics | Lex Fridman Podcast #241"
-        url: https://www.youtube.com/watch?v=U_AREIyd0Fc
-      - title: "Dwarkesh Podcast"
+        type: Podcast
+      - title: Dwarkesh Podcast
         url: "https://open.spotify.com/show/4JH4tybY1zX6e5hjCwU6gF?si=4309886172ab4aca"
-
-  - id: newsletters
-    title: Newsletters
-    link_list: false
-    wide: false
-    items:
+        type: Podcast
       - title: Sifted Daily
+        type: Newsletter
       - title: TLDR AI
-
-  - id: articles
-    title: Articles
-    link_list: true
-    wide: true
-    items:
-      - title: Scaling Alone Is Not Enough
-        url: https://mitosrobotics.com/post.html?src=blog/scaling-alone-not-enough.md
-      - title: "How I Use LLMs in 2026"
-        url: https://www.seangoedecke.com/how-i-use-llms-in-2026/
-      - title: "Why Work on Self-Improving AI Given the Risks?"
-        url: https://jeffclune.com/why-work-on-self-improving-ai-given-the-risks.html
-      - title: "Beyond Chatbots: A Guide to World Models, VLA Models, and LBMs for Physical AI"
-        url: https://medium.com/@aruna.kolluru/beyond-chatbots-a-guide-to-world-models-vlas-action-models-and-lbms-for-physical-ai-0deffc4807ed
-      - title: "Pretrained to Imagine, Fine-Tuned to Act"
-        url: https://developer.nvidia.com/blog/pretrained-to-imagine-fine-tuned-to-act-the-rise-of-world-action-models/
-
-  - id: lecture-series
-    title: Lecture Series
-    link_list: true
-    wide: false
-    items:
-      - title: ETHZ Robot Learning Course 2026
-        url: https://www.youtube.com/watch?v=X0k14u6pSxw&list=PLPU18BnWYUZJx3_d901-GD6BGpeWwE2vx
-      - title: "Robot Learning, Cornell CS 4756/5756, Spring 2026"
-        url: https://www.cs.cornell.edu/courses/cs4756/2026sp/
-
-  - id: papers
-    title: Papers
-    link_list: true
-    wide: false
-    items:
-      - title: "World Model for Robot Learning: A Comprehensive Survey"
-        url: https://arxiv.org/abs/2605.00080v1
-      - title: Robots Need More than VLA and World Models
-        url: https://arxiv.org/abs/2606.06556
+        type: Newsletter

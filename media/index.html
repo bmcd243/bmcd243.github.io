@@ -18,9 +18,10 @@ permalink: /media/
                 {% for section in site.data.media_shelf.sections %}
                 <section class="media-card{% if section.wide %} media-card-wide{% endif %}">
                     <h2>{{ section.title }}</h2>
-                    <ul class="media-list{% if section.link_list %} media-link-list{% endif %}">
+                    <ul class="media-list">
                         {% for item in section.items %}
                         <li>
+                            {% if item.type %}<span class="media-type">{{ item.type }}</span>{% endif %}
                             {% if item.url %}
                             <a href="{{ item.url | escape }}" target="_blank" rel="noopener noreferrer">{{ item.title }}</a>
                             {% else %}
@@ -97,7 +98,6 @@ permalink: /media/
     }
 
     .media-list li {
-        color: var(--text-secondary);
         padding-left: var(--space-4);
         position: relative;
     }
@@ -106,7 +106,7 @@ permalink: /media/
         content: "";
         position: absolute;
         left: 0;
-        top: 0.7em;
+        top: 1.75em;
         width: 0.4rem;
         height: 0.4rem;
         border-radius: 999px;
@@ -114,11 +114,20 @@ permalink: /media/
         opacity: 0.4;
     }
 
-    .media-link-list li {
+    .media-list li {
         color: var(--text-primary);
     }
 
-    .media-link-list a {
+    .media-type {
+        display: block;
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--text-secondary);
+    }
+
+    .media-list a {
         text-decoration: underline;
         text-underline-offset: 0.15em;
     }

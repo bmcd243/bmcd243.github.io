@@ -9,18 +9,23 @@ data_file = File.join(repo_root, '_data', 'media_shelf.yml')
 options = {
   section: nil,
   title: nil,
-  url: nil
+  url: nil,
+  type: nil
 }
 
 parser = OptionParser.new do |opts|
-  opts.banner = 'Usage: ruby scripts/add_media_item.rb --section <id> --title <title> [--url <url>]'
+  opts.banner = 'Usage: ruby scripts/add_media_item.rb --section <id> --title <title> [--type <type>] [--url <url>]'
 
-  opts.on('--section SECTION', 'Section id (e.g. articles, videos, papers)') do |value|
+  opts.on('--section SECTION', 'Topic id (e.g. post-training, world-models, robotics)') do |value|
     options[:section] = value
   end
 
   opts.on('--title TITLE', 'Item title') do |value|
     options[:title] = value
+  end
+
+  opts.on('--type TYPE', 'Format label, e.g. Video, Podcast, Article, Paper, Course, Newsletter') do |value|
+    options[:type] = value
   end
 
   opts.on('--url URL', 'Item URL (optional for non-link sections)') do |value|
@@ -52,6 +57,7 @@ end
 
 item = { 'title' => options[:title].strip }
 item['url'] = options[:url].strip unless options[:url].to_s.strip.empty?
+item['type'] = options[:type].strip unless options[:type].to_s.strip.empty?
 
 section['items'] ||= []
 section['items'] << item
