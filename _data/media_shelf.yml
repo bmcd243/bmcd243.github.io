@@ -3,7 +3,7 @@
 # Add one with: ruby scripts/add_media_item.rb --section <id> --type <type> --title "..." --url "..."
 sections:
   - id: post-training
-    title: LLM Post-Training and RL
+    title: LLM Post-Training, RL and Agents
     wide: false
     items:
       - title: "How Can LLM RL Work Despite Information-Theoretic Inefficiency"
@@ -12,6 +12,12 @@ sections:
       - title: "Nathan Lambert: Today's Most Impactful Post-Training Research Directions"
         url: https://www.youtube.com/watch?v=Ud4sQz-5TOk
         type: Video
+      - title: "Mastering Agentic Techniques: AI Agent Reinforcement Learning"
+        url: https://developer.nvidia.com/blog/mastering-agentic-techniques-ai-agent-reinforcement-learning/
+        type: Article
+      - title: "Stanford CS 329Z: Engineering AI Agents (Fall 2026)"
+        url: https://cs329z.stanford.edu/
+        type: Course
 
   - id: world-models
     title: World Models
