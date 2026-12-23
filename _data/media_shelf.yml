@@ -1,11 +1,14 @@
 # Media Shelf (/media/), grouped by topic.
-# Each item: title, url (optional), type (Video, Podcast, Article, Paper, Course, Newsletter).
+# Each item: title, url (optional), type (Video, Podcast, Article, Paper, Book, Course, Newsletter).
 # Add one with: ruby scripts/add_media_item.rb --section <id> --type <type> --title "..." --url "..."
 sections:
   - id: post-training
     title: LLM Post-Training, RL and Agents
     wide: false
     items:
+      - title: "Nathan Lambert: Reinforcement Learning from Human Feedback (free online book)"
+        url: https://rlhfbook.com/
+        type: Book
       - title: "How Can LLM RL Work Despite Information-Theoretic Inefficiency"
         url: https://www.beren.io/2026-07-26-How-Can-LLM-RL-Work-Despite-Information-Theoretic-Inefficiency/
         type: Article
